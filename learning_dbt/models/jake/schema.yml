@@ -1,0 +1,30 @@
+version: 2
+
+sources:
+  - name: jake
+    schema: public
+    tables:
+      - name: raw_beach_data
+        description: "Raw beach water quality data from Chicago Open Data"
+        columns:
+          - name: measurement_id
+            data_type: string
+            data_tests:
+              - unique
+              - not_null
+          - name: measurement_timestamp
+            data_type: timestamp
+            data_tests:
+              - not_null
+          - name: water_temperature
+            data_type: float
+          - name: turbidity
+            data_type: float
+          - name: transducer_depth
+            data_type: float
+          - name: wave_height
+            data_type: float
+          - name: wave_period
+            data_type: test
+          - name: battery_life
+            data_type: float

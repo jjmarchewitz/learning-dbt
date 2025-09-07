@@ -22,15 +22,23 @@ df = pl.read_csv(chicago_beach_water_quality_csv, schema=SCHEMA)
 
 # Transform datatypes
 df = df.with_columns(
-    pl.col("Measurement Timestamp").str.to_datetime(format=DATE_FORMAT_STR),
-    pl.col("Water Temperature").str.replace(",", "").cast(pl.Float32),
-    pl.col("Turbidity").str.replace(",", "").cast(pl.Float32),
-    pl.col("Transducer Depth").str.replace(",", "").cast(pl.Float32),
-    pl.col("Wave Height").str.replace(",", "").cast(pl.Float32),
-    pl.col("Wave Period").str.replace(",", "").cast(pl.Float32),
-    pl.col("Battery Life").str.replace(",", "").cast(pl.Float32),
+    measurement_timestamp=pl.col("Measurement Timestamp").str.to_datetime(format=DATE_FORMAT_STR),
+    water_temperature=pl.col("Water Temperature").str.replace(",", "").cast(pl.Float32),
+    turbidity=pl.col("Turbidity").str.replace(",", "").cast(pl.Float32),
+    transducer_depth=pl.col("Transducer Depth").str.replace(",", "").cast(pl.Float32),
+    wave_height=pl.col("Wave Height").str.replace(",", "").cast(pl.Float32),
+    wave_period=pl.col("Wave Period").str.replace(",", "").cast(pl.Float32),
+    battery_life=pl.col("Battery Life").str.replace(",", "").cast(pl.Float32),
+    measurement_id=pl.col("Measurement ID"),
 ).select(
-    pl.all().exclude("Measurement Timestamp Label")
+    "measurement_timestamp",
+    "water_temperature",
+    "turbidity",
+    "transducer_depth",
+    "wave_height",
+    "wave_period",
+    "battery_life",
+    "measurement_id"
 )
 
 df.write_database("raw_beach_data", "postgresql://postgres:postgres@localhost:5432/jake", if_table_exists="replace")
