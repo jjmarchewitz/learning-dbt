@@ -28,3 +28,20 @@ sources:
             data_type: test
           - name: battery_life
             data_type: float
+
+models:
+  - name: monthly_water_quality
+    columns:
+      - name: month
+        data_type: int
+      - name: avg_turbidity
+        data_type: float
+      - name: stddev_turbidity
+        data_type: float
+      - name: num_samples
+        data_type: int
+        data_tests:
+          - not_null
+          - greater_than:
+              arguments:
+                value: 10
